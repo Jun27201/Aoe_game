@@ -1033,40 +1033,37 @@ class Game:
         self._reset()
         self.state = self.STATE_MENU
 
-    # ✅ 修正後の _init_fonts()
-def _init_fonts(self):
-    pygame.font.init()
-    import sys
+    def _init_fonts(self):
+        pygame.font.init()
+        import sys
 
-    if sys.platform == "emscripten":
-        # ── ブラウザ環境：TTFを直接読み込む ──
-        bold_path       = "MPLUS1p-Bold.ttf"
-        extrabold_path  = "MPLUS1p-ExtraBold.ttf"
+        if sys.platform == "emscripten":
+            # ── ブラウザ環境：TTFを直接読み込む ──
+            bold_path       = "MPLUS1p-Bold.ttf"
+            extrabold_path  = "MPLUS1p-ExtraBold.ttf"
 
-        self.font_lg  = pygame.font.Font(extrabold_path, 52)  # タイトル・GAME OVER・CLEAR
-        self.font_md  = pygame.font.Font(bold_path, 32)       # サブタイトル
-        self.font_sm  = pygame.font.Font(bold_path, 20)       # HUD・操作説明
-        self.font_num = pygame.font.Font(bold_path, 26)       # 数値
-        self.font_seq = pygame.font.Font(bold_path, 22)       # 番号爆弾
-    else:
-        # ── デスクトップ環境：従来のシステムフォント検索 ──
-        jp_candidates = ["Yu Gothic", "Meiryo", "MS Gothic", "Hiragino Maru Gothic Pro",
-                         "TakaoPGothic", "Noto Sans CJK JP", "IPAGothic"]
-        jp_font = None
-        for f in jp_candidates:
-            try:
-                test = pygame.font.SysFont(f, 20)
-                if test: jp_font = f; break
-            except Exception:
-                pass
-        base = jp_font
-        self.font_lg  = pygame.font.SysFont(base, 52, bold=True)
-        self.font_md  = pygame.font.SysFont(base, 32, bold=True)
-        self.font_sm  = pygame.font.SysFont(base, 20, bold=True)
-        self.font_num = pygame.font.SysFont(base, 26, bold=True)
-        self.font_seq = pygame.font.SysFont(base, 22, bold=True)
-
-
+            self.font_lg  = pygame.font.Font(extrabold_path, 52)  # タイトル・GAME OVER・CLEAR
+            self.font_md  = pygame.font.Font(bold_path, 32)       # サブタイトル
+            self.font_sm  = pygame.font.Font(bold_path, 20)       # HUD・操作説明
+            self.font_num = pygame.font.Font(bold_path, 26)       # 数値
+            self.font_seq = pygame.font.Font(bold_path, 22)       # 番号爆弾
+        else:
+            # ── デスクトップ環境：従来のシステムフォント検索 ──
+            jp_candidates = ["Yu Gothic", "Meiryo", "MS Gothic", "Hiragino Maru Gothic Pro",
+                             "TakaoPGothic", "Noto Sans CJK JP", "IPAGothic"]
+            jp_font = None
+            for f in jp_candidates:
+                try:
+                    test = pygame.font.SysFont(f, 20)
+                    if test: jp_font = f; break
+                except Exception:
+                    pass
+            base = jp_font
+            self.font_lg  = pygame.font.SysFont(base, 52, bold=True)
+            self.font_md  = pygame.font.SysFont(base, 32, bold=True)
+            self.font_sm  = pygame.font.SysFont(base, 20, bold=True)
+            self.font_num = pygame.font.SysFont(base, 26, bold=True)
+            self.font_seq = pygame.font.SysFont(base, 22, bold=True)
 
     def _reset(self):
         self.player    = Player()
@@ -1078,8 +1075,7 @@ def _init_fonts(self):
         # SequentialAOE にフォントを注入するため後でセットする
         self._pending_font_inject = True
 
-        # ✅ 修正後
-    async def run(self):              # ← async を追加
+    async def run(self):
         while True:
             dt = self.clock.tick(FPS) / 1000.0
             dt = min(dt, 0.05)
@@ -1087,7 +1083,7 @@ def _init_fonts(self):
             self._update(dt)
             self._draw()
             pygame.display.flip()
-            await asyncio.sleep(0)    # ← この1行を追加（必ずdisplay.flip()の直後）
+            await asyncio.sleep(0)
 
 
     # ─── イベント処理 ──────────────────────────────
